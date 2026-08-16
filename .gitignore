@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+ENV/
+
+# Database
+*.db
+taskflow.db
+
+# OS Files
+.DS_Store
+Thumbs.db
