@@ -1,0 +1,20 @@
+{
+    "10": {
+        "size": 10,
+        "linear_search_comparisons": 10,
+        "insertion_sort_comparisons": 32,
+        "binary_search_comparisons": 3
+    },
+    "500": {
+        "size": 500,
+        "linear_search_comparisons": 500,
+        "insertion_sort_comparisons": 54769,
+        "binary_search_comparisons": 17
+    },
+    "3000": {
+        "size": 3000,
+        "linear_search_comparisons": 3000,
+        "insertion_sort_comparisons": 2065707,
+        "binary_search_comparisons": 23
+    }
+}
