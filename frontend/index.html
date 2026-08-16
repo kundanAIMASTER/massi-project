@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow — Operations Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="header-container">
+            <div class="branding">
+                <div class="logo-icon">TF</div>
+                <div>
+                    <h1>TaskFlow</h1>
+                    <span class="sub-brand">Dark-Store Ops</span>
+                </div>
+            </div>
+            
+            <div class="stats-summary" id="stats-summary">
+                <div class="stat-pill stat-pill-total" id="stat-total">Total: 0</div>
+                <div class="stat-pill stat-pill-high" id="stat-high">High: 0</div>
+                <div class="stat-pill stat-pill-med" id="stat-med">Med: 0</div>
+                <div class="stat-pill stat-pill-low" id="stat-low">Low: 0</div>
+            </div>
+        </div>
+    </header>
+
+    <div class="layout-wrapper">
+        
+        <aside class="control-panel">
+            
+            <!-- Quick-Add Form -->
+            <section class="card ai-card">
+                <div class="card-header">
+                    <h2>AI Quick-Add</h2>
+                    <span class="ai-tag">NLP Assisted</span>
+                </div>
+                <p class="card-desc">Type in natural English. Priority and due date will be extracted automatically.</p>
+                <form id="ai-quick-add-form">
+                    <div class="form-group">
+                        <input type="text" id="ai-description" placeholder="e.g. Inspect refrigeration sensor urgent next friday" autocomplete="off">
+                        <span id="ai-error" class="error-message"></span>
+                    </div>
+                    <button type="submit" id="btn-magic-add" class="btn btn-magic">
+                        <span>Quick Add Task</span>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Manual Add Form -->
+            <section class="card">
+                <div class="card-header">
+                    <h2>Manual Add Task</h2>
+                </div>
+                <form id="add-task-form">
+                    <div class="form-group">
+                        <label for="task-title">Task Title <span class="required">*</span></label>
+                        <input type="text" id="task-title" placeholder="Enter task title..." autocomplete="off">
+                        <span id="title-error" class="error-message"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="task-due-date">Due Date</label>
+                        <input type="text" id="task-due-date" placeholder="e.g. tomorrow, next friday">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="task-priority">Priority</label>
+                        <select id="task-priority">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" id="btn-manual-add" class="btn btn-primary">
+                        <span>Create Task</span>
+                    </button>
+                </form>
+            </section>
+
+        </aside>
+
+        <main class="main-content">
+            
+            <!-- Search & Sort Bar -->
+            <div class="toolbar-card">
+                <div class="toolbar-search">
+                    <input type="text" id="search-input" placeholder="Search task by title...">
+                    <select id="search-algo" aria-label="Search Algorithm">
+                        <option value="binary">Binary Search (Sorted Index)</option>
+                        <option value="linear">Linear Search</option>
+                    </select>
+                    <button type="button" id="btn-search" class="btn btn-outline">Find</button>
+                    <button type="button" id="btn-clear-search" class="btn btn-text" style="display:none;">Clear</button>
+                </div>
+                <div class="toolbar-sort">
+                    <label for="sort-select">Sort:</label>
+                    <select id="sort-select">
+                        <option value="none">Default</option>
+                        <option value="priority">Priority (Insertion Sort)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="search-alert" class="search-feedback" style="display: none;"></div>
+
+            <!-- Task List -->
+            <div class="task-list-section">
+                <div class="section-title-row">
+                    <div class="section-title-wrapper">
+                        <h2>Current Tasks</h2>
+                        <span class="live-pulse"></span>
+                    </div>
+                    <span id="task-counter" class="task-count-pill">0 items</span>
+                </div>
+                <div id="task-list-container" class="task-items-wrapper">
+                    <!-- Tasks rendered dynamically -->
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Edit Task Modal -->
+    <div id="edit-modal" class="modal-backdrop" style="display: none;">
+        <div class="modal-window">
+            <div class="modal-header">
+                <h3>Edit Task</h3>
+                <button type="button" id="btn-close-modal" class="close-btn">&times;</button>
+            </div>
+            <form id="edit-task-form">
+                <input type="hidden" id="edit-task-id">
+                
+                <div class="form-group">
+                    <label for="edit-title">Task Title <span class="required">*</span></label>
+                    <input type="text" id="edit-title" required>
+                    <span id="edit-title-error" class="error-message"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-due-date">Due Date</label>
+                    <input type="text" id="edit-due-date">
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-priority">Priority</label>
+                    <select id="edit-priority">
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" id="btn-cancel-edit" class="btn btn-text">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
