@@ -1,6 +1,3 @@
-/* ==========================================================================
-   Design Tokens & CSS Variables
-   ========================================================================== */
 :root {
     --bg-app: #f8fafc;
     --surface-card: #ffffff;
@@ -40,11 +37,9 @@
     --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.04);
     --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.06), 0 1px 2px -1px rgba(0, 0, 0, 0.06);
     --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
-    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
     --shadow-modal: 0 20px 25px -5px rgba(0, 0, 0, 0.12), 0 8px 10px -6px rgba(0, 0, 0, 0.08);
 }
 
-/* Base Reset & Box-Sizing */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -60,15 +55,13 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
-/* ==========================================================================
-   Persistent Sticky Header with Glassmorphism
-   ========================================================================== */
+/* Header */
 .app-header {
     position: sticky;
     top: 0;
-    background-color: rgba(255, 255, 255, 0.88);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background-color: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border-subtle);
     box-shadow: var(--shadow-xs);
     z-index: 100;
@@ -76,7 +69,7 @@ body {
 }
 
 .header-container {
-    max-width: 1240px;
+    max-width: 1200px;
     margin: 0 auto;
     display: flex;
     justify-content: space-between;
@@ -86,35 +79,35 @@ body {
 .branding {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
 }
 
 .logo-icon {
-    width: 36px;
-    height: 36px;
-    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    width: 32px;
+    height: 32px;
+    background: var(--primary-500);
     color: #ffffff;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: var(--radius-md);
-    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.05em;
 }
 
 .branding h1 {
-    font-size: 20px;
+    font-size: 19px;
     font-weight: 700;
-    letter-spacing: -0.02em;
     color: var(--text-primary);
     line-height: 1.1;
 }
 
 .sub-brand {
     font-size: 11px;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--text-muted);
     text-transform: uppercase;
-    letter-spacing: 0.05em;
 }
 
 .stats-summary {
@@ -128,14 +121,6 @@ body {
     border-radius: var(--radius-full);
     font-size: 12px;
     font-weight: 600;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    transition: transform 0.15s ease;
-}
-
-.stat-pill:hover {
-    transform: translateY(-1px);
 }
 
 .stat-pill-total {
@@ -162,20 +147,17 @@ body {
     border: 1px solid var(--blue-100);
 }
 
-/* ==========================================================================
-   Main Layout Grid
-   ========================================================================== */
+/* Layout */
 .layout-wrapper {
-    max-width: 1240px;
-    margin: 28px auto 0;
-    padding: 0 24px;
+    max-width: 1200px;
+    margin: 24px auto 0;
+    padding: 0 20px;
     display: grid;
-    grid-template-columns: 380px 1fr;
-    gap: 28px;
+    grid-template-columns: 360px 1fr;
+    gap: 24px;
     align-items: start;
 }
 
-/* Control Panel (Sidebar) */
 .control-panel {
     display: flex;
     flex-direction: column;
@@ -185,15 +167,9 @@ body {
 .card {
     background-color: var(--surface-card);
     border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-lg);
-    padding: 22px;
+    border-radius: var(--radius-md);
+    padding: 20px;
     box-shadow: var(--shadow-sm);
-    transition: box-shadow 0.2s ease, border-color 0.2s ease;
-}
-
-.card:hover {
-    box-shadow: var(--shadow-md);
-    border-color: #cbd5e1;
 }
 
 .ai-card {
@@ -208,51 +184,30 @@ body {
     margin-bottom: 6px;
 }
 
-.card-title-group {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
 .card-header h2 {
     font-size: 16px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
+    font-weight: 600;
     color: var(--text-primary);
-}
-
-.ai-sparkle-icon {
-    font-size: 16px;
-    animation: gentle-sparkle 2.5s infinite ease-in-out;
-}
-
-@keyframes gentle-sparkle {
-    0%, 100% { transform: scale(1); opacity: 0.9; }
-    50% { transform: scale(1.15); opacity: 1; }
 }
 
 .card-desc {
     font-size: 13px;
     color: var(--text-secondary);
     margin-bottom: 16px;
-    line-height: 1.45;
+    line-height: 1.4;
 }
 
 .ai-tag {
     background-color: #dcfce7;
     color: #15803d;
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 600;
     padding: 2px 8px;
     border-radius: var(--radius-full);
     border: 1px solid #86efac;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
 }
 
-/* ==========================================================================
-   Forms & Controls
-   ========================================================================== */
+/* Forms */
 .form-group {
     display: flex;
     flex-direction: column;
@@ -261,9 +216,9 @@ body {
 
 .form-group label {
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--text-secondary);
-    margin-bottom: 6px;
+    margin-bottom: 5px;
 }
 
 .required {
@@ -272,31 +227,27 @@ body {
 
 input[type="text"], select {
     width: 100%;
-    padding: 10px 14px;
+    padding: 9px 12px;
     border: 1px solid #cbd5e1;
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-sm);
     font-size: 14px;
     font-family: inherit;
     background-color: #ffffff;
     color: var(--text-primary);
-    transition: all 0.15s ease;
-}
-
-input[type="text"]::placeholder {
-    color: var(--text-muted);
+    transition: border-color 0.15s ease;
 }
 
 input[type="text"]:focus, select:focus {
     outline: none;
     border-color: var(--primary-500);
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
 }
 
 .error-message {
     color: #e11d48;
     font-size: 12px;
     font-weight: 500;
-    margin-top: 5px;
+    margin-top: 4px;
     display: none;
 }
 
@@ -305,27 +256,21 @@ input[type="text"]:focus, select:focus {
     display: inline-flex;
     justify-content: center;
     align-items: center;
-    gap: 8px;
-    padding: 10px 18px;
+    gap: 6px;
+    padding: 9px 16px;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 500;
     font-family: inherit;
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-sm);
     cursor: pointer;
     border: 1px solid transparent;
     transition: all 0.15s ease;
     width: 100%;
-    user-select: none;
-}
-
-.btn:active {
-    transform: scale(0.98);
 }
 
 .btn-primary {
     background-color: var(--primary-500);
     color: #ffffff;
-    box-shadow: 0 1px 2px rgba(37, 99, 235, 0.2);
 }
 
 .btn-primary:hover {
@@ -333,13 +278,12 @@ input[type="text"]:focus, select:focus {
 }
 
 .btn-magic {
-    background: linear-gradient(135deg, #10b981, #059669);
+    background-color: #10b981;
     color: #ffffff;
-    box-shadow: 0 2px 4px rgba(16, 185, 129, 0.25);
 }
 
 .btn-magic:hover {
-    background: linear-gradient(135deg, #059669, #047857);
+    background-color: #059669;
 }
 
 .btn-outline {
@@ -351,7 +295,6 @@ input[type="text"]:focus, select:focus {
 
 .btn-outline:hover {
     background-color: var(--surface-hover);
-    color: var(--text-primary);
 }
 
 .btn-text {
@@ -359,29 +302,25 @@ input[type="text"]:focus, select:focus {
     color: var(--text-secondary);
     border-color: transparent;
     width: auto;
-    padding: 8px 14px;
+    padding: 6px 12px;
 }
 
 .btn-text:hover {
-    color: var(--text-primary);
     background-color: var(--surface-hover);
 }
 
-/* ==========================================================================
-   Toolbar: Search & Sort (Algorithm Demo)
-   ========================================================================== */
+/* Search & Sort Toolbar */
 .toolbar-card {
     background-color: var(--surface-card);
     border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-lg);
-    padding: 14px 18px;
-    margin-bottom: 20px;
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+    margin-bottom: 18px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
     gap: 12px;
-    box-shadow: var(--shadow-xs);
 }
 
 .toolbar-search {
@@ -391,27 +330,12 @@ input[type="text"]:focus, select:focus {
     flex: 1;
 }
 
-.input-with-icon {
-    position: relative;
-    flex: 1;
-    max-width: 280px;
-}
-
-.search-icon {
-    position: absolute;
-    left: 12px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--text-muted);
-    pointer-events: none;
-}
-
-.input-with-icon input {
-    padding-left: 36px;
+.toolbar-search input {
+    max-width: 240px;
 }
 
 .toolbar-search select {
-    max-width: 210px;
+    max-width: 200px;
     font-size: 13px;
 }
 
@@ -423,9 +347,8 @@ input[type="text"]:focus, select:focus {
 
 .toolbar-sort label {
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--text-secondary);
-    white-space: nowrap;
 }
 
 .toolbar-sort select {
@@ -434,17 +357,11 @@ input[type="text"]:focus, select:focus {
 }
 
 .search-feedback {
-    padding: 10px 16px;
-    border-radius: var(--radius-md);
+    padding: 9px 14px;
+    border-radius: var(--radius-sm);
     font-size: 13px;
     font-weight: 500;
-    margin-bottom: 16px;
-    animation: fadeIn 0.2s ease-in-out;
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(-4px); }
-    to { opacity: 1; transform: translateY(0); }
+    margin-bottom: 14px;
 }
 
 .search-feedback.success {
@@ -459,14 +376,12 @@ input[type="text"]:focus, select:focus {
     color: #9f1239;
 }
 
-/* ==========================================================================
-   Task Feed Section
-   ========================================================================== */
+/* Task List */
 .task-list-section {
     background-color: var(--surface-card);
     border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-lg);
-    padding: 22px;
+    border-radius: var(--radius-md);
+    padding: 20px;
     box-shadow: var(--shadow-sm);
 }
 
@@ -474,21 +389,20 @@ input[type="text"]:focus, select:focus {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 18px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--surface-hover);
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-subtle);
 }
 
 .section-title-wrapper {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
 }
 
 .section-title-wrapper h2 {
-    font-size: 17px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
+    font-size: 16px;
+    font-weight: 600;
     color: var(--text-primary);
 }
 
@@ -497,50 +411,40 @@ input[type="text"]:focus, select:focus {
     height: 8px;
     background-color: #10b981;
     border-radius: 50%;
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
-    animation: pulse-ring 2s infinite cubic-bezier(0.66, 0, 0, 1);
-}
-
-@keyframes pulse-ring {
-    0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-    70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
 }
 
 .task-count-pill {
     background-color: var(--surface-hover);
     color: var(--text-secondary);
-    padding: 3px 10px;
+    padding: 2px 8px;
     border-radius: var(--radius-full);
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 500;
     border: 1px solid var(--border-subtle);
 }
 
 .task-items-wrapper {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
 }
 
-/* Task Item (Box Model: Deliberate padding, margin, border) */
+/* Task Item (Box Model) */
 .task-item {
     background-color: #ffffff;
     border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    padding: 16px 20px;
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
     margin-bottom: 2px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 16px;
-    transition: all 0.15s ease-in-out;
+    gap: 14px;
+    transition: border-color 0.15s ease;
 }
 
 .task-item:hover {
     border-color: #cbd5e1;
-    box-shadow: var(--shadow-sm);
-    transform: translateY(-1px);
 }
 
 .task-info {
@@ -548,18 +452,17 @@ input[type="text"]:focus, select:focus {
 }
 
 .task-title {
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 600;
     color: var(--text-primary);
-    margin-bottom: 6px;
-    letter-spacing: -0.01em;
+    margin-bottom: 4px;
 }
 
 .task-meta {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 8px;
     font-size: 12px;
     color: var(--text-secondary);
 }
@@ -569,17 +472,7 @@ input[type="text"]:focus, select:focus {
     padding: 2px 8px;
     border-radius: var(--radius-full);
     text-transform: capitalize;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
     font-size: 11px;
-}
-
-.priority-tag::before {
-    content: "";
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
 }
 
 .priority-tag.high {
@@ -587,26 +480,17 @@ input[type="text"]:focus, select:focus {
     color: #9f1239;
     border: 1px solid var(--rose-100);
 }
-.priority-tag.high::before {
-    background-color: #e11d48;
-}
 
 .priority-tag.medium {
     background-color: var(--amber-50);
     color: #92400e;
     border: 1px solid var(--amber-100);
 }
-.priority-tag.medium::before {
-    background-color: #d97706;
-}
 
 .priority-tag.low {
     background-color: var(--blue-50);
     color: #1e40af;
     border: 1px solid var(--blue-100);
-}
-.priority-tag.low::before {
-    background-color: #2563eb;
 }
 
 .due-badge {
@@ -615,7 +499,6 @@ input[type="text"]:focus, select:focus {
     padding: 2px 8px;
     border-radius: var(--radius-full);
     font-size: 11px;
-    font-weight: 500;
     border: 1px solid var(--border-subtle);
 }
 
@@ -625,15 +508,14 @@ input[type="text"]:focus, select:focus {
 }
 
 .btn-small {
-    padding: 6px 12px;
+    padding: 5px 10px;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 500;
     border-radius: var(--radius-sm);
     cursor: pointer;
     border: 1px solid var(--border-subtle);
     background-color: #ffffff;
     color: var(--text-secondary);
-    transition: all 0.15s ease;
 }
 
 .btn-small:hover {
@@ -641,118 +523,101 @@ input[type="text"]:focus, select:focus {
     color: var(--text-primary);
 }
 
+.btn-edit {
+    color: var(--primary-500);
+}
+
+.btn-edit:hover {
+    border-color: #93c5fd;
+    background-color: var(--blue-50);
+}
+
 .btn-delete {
     color: #e11d48;
-    border-color: #fecdd3;
 }
 
 .btn-delete:hover {
+    border-color: #fecdd3;
     background-color: #ffe4e6;
-    color: #be123c;
 }
 
 .empty-state {
     text-align: center;
-    padding: 48px 24px;
+    padding: 40px 20px;
     color: var(--text-muted);
 }
 
 .empty-state p {
-    font-size: 14px;
+    font-size: 13px;
     color: var(--text-secondary);
 }
 
-/* ==========================================================================
-   Modal Window for Edit Task
-   ========================================================================== */
+/* Modal Window */
 .modal-backdrop {
     position: fixed;
     top: 0;
     left: 0;
     width: 100vw;
     height: 100vh;
-    background-color: rgba(15, 23, 42, 0.45);
-    backdrop-filter: blur(4px);
+    background-color: rgba(15, 23, 42, 0.4);
     display: flex;
     justify-content: center;
     align-items: center;
     z-index: 200;
-    animation: modalFadeIn 0.15s ease-out;
-}
-
-@keyframes modalFadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
 }
 
 .modal-window {
     background-color: var(--surface-card);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-md);
     width: 90%;
-    max-width: 460px;
-    padding: 24px;
+    max-width: 440px;
+    padding: 22px;
     box-shadow: var(--shadow-modal);
     border: 1px solid var(--border-subtle);
-    animation: modalSlideUp 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@keyframes modalSlideUp {
-    from { transform: translateY(12px) scale(0.98); opacity: 0; }
-    to { transform: translateY(0) scale(1); opacity: 1; }
 }
 
 .modal-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 18px;
-    padding-bottom: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
     border-bottom: 1px solid var(--border-subtle);
 }
 
 .modal-header h3 {
-    font-size: 17px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
+    font-size: 16px;
+    font-weight: 600;
 }
 
 .close-btn {
     background: none;
     border: none;
-    font-size: 22px;
+    font-size: 20px;
     cursor: pointer;
     color: var(--text-muted);
-    line-height: 1;
-    border-radius: var(--radius-sm);
-    padding: 2px 6px;
-    transition: all 0.15s ease;
 }
 
 .close-btn:hover {
     color: var(--text-primary);
-    background-color: var(--surface-hover);
 }
 
 .modal-actions {
     display: flex;
     justify-content: flex-end;
-    gap: 10px;
-    margin-top: 22px;
+    gap: 8px;
+    margin-top: 18px;
 }
 
 .modal-actions .btn {
     width: auto;
 }
 
-/* ==========================================================================
-   Responsive Breakpoints (Section 1 Requirement)
-   ========================================================================== */
-
 /* Breakpoint 1: Tablet View (max-width: 768px) */
 @media (max-width: 768px) {
     .layout-wrapper {
         grid-template-columns: 1fr;
-        gap: 20px;
+        gap: 18px;
         padding: 0 16px;
     }
 
@@ -765,7 +630,7 @@ input[type="text"]:focus, select:focus {
         flex-wrap: wrap;
     }
 
-    .input-with-icon, .toolbar-search select {
+    .toolbar-search input, .toolbar-search select {
         max-width: 100%;
         flex: 1 1 100%;
     }
@@ -782,13 +647,13 @@ input[type="text"]:focus, select:focus {
 /* Breakpoint 2: Mobile View (max-width: 480px) */
 @media (max-width: 480px) {
     .app-header {
-        padding: 12px 16px;
+        padding: 10px 14px;
     }
 
     .header-container {
         flex-direction: column;
         align-items: flex-start;
-        gap: 10px;
+        gap: 8px;
     }
 
     .stats-summary {
@@ -797,15 +662,11 @@ input[type="text"]:focus, select:focus {
         width: 100%;
     }
 
-    .stat-pill {
-        padding: 3px 8px;
-    }
-
     .task-item {
         flex-direction: column;
         align-items: flex-start;
-        gap: 14px;
-        padding: 14px 16px;
+        gap: 12px;
+        padding: 12px 14px;
     }
 
     .task-actions {
